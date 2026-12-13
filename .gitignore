@@ -18,6 +18,7 @@ Thumbs.db
 
 # Pinned dependency source cache; rebuilt by scripts/prepare-dependencies.py
 .fah-cache/
+/.cache/
 
 __pycache__/
 *.pyc

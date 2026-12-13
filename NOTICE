@@ -18,5 +18,5 @@ the reviewed context-encoding workaround is within the CrabUSB patch.
 Upstream copyrights/licenses are retained in the candidate's licenses directory
 and dependency-license manifest. THIRD_PARTY_NOTICES.md lists the resolved
 normal/build graph. Reviewed text fallbacks for incomplete published archives are
-recorded in assets/licenses/fallbacks.json; supplied standard license text is
+recorded in LICENSES/fallbacks.json; supplied standard license text is
 explicitly distinguished from an upstream-published file.
