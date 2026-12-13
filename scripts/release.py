@@ -106,7 +106,7 @@ def license_files(package, policy):
 
 def inventory():
     metadata = json.loads(command('cargo', 'metadata', '--locked', '--format-version', '1', '--features', 'hosted-direct', '--filter-platform', TARGET))
-    policy = json.loads((ROOT / 'assets/licenses/fallbacks.json').read_text())
+    policy = json.loads((ROOT / 'LICENSES/fallbacks.json').read_text())
     records = []
     for package in normal_build_graph(metadata):
         records.append(dict(name=package['name'], version=package['version'], license=package['license'], repository=package.get('repository'), source=package.get('source') or 'maintained local source; see project pins/patches', authors=package['authors'], texts=license_files(package, policy)))
@@ -124,7 +124,7 @@ def notices(records):
              'Declared license expressions and published text contents are preserved.',
              'Reviewed fallback filenames identify their source package/provenance.',
              'Full texts are bundled under `licenses/<name>-<version>/` in the candidate.',
-             'Reviewed fallbacks for incomplete archives live in `assets/licenses/fallbacks.json`;',
+             'Reviewed fallbacks for incomplete archives live in `LICENSES/fallbacks.json`;',
              'the trait-ffi supplied standard text is explicitly identified as such.', '',
              'FAH modifies CrabUSB and dma-api; see `NOTICE` and the maintained patches.',
              'The additional Unicode-3.0 text is retained for unicode-ident.', '',
@@ -244,7 +244,7 @@ def package(output, evidence, metadata, records, sources):
     for name in ['README.md', 'CHANGELOG.md', 'LICENSE-MIT', 'LICENSE-APACHE', 'NOTICE', 'THIRD_PARTY_NOTICES.md', 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml']:
         shutil.copy2(ROOT / name, stage / name)
     shutil.copytree(ROOT / 'patches', stage / 'patches')
-    shutil.copytree(ROOT / 'assets/licenses', stage / 'reviewed-license-fallbacks')
+    shutil.copytree(ROOT / 'LICENSES', stage / 'reviewed-license-fallbacks')
     for record in records:
         destination = stage / 'licenses' / (record['name'] + '-' + record['version'])
         destination.mkdir(parents=True)
