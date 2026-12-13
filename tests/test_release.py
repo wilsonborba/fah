@@ -91,7 +91,7 @@ class LicensePolicy(unittest.TestCase):
         release.validate_expression('(MIT OR Apache-2.0) AND Unicode-3.0')
 
     def test_reviewed_fallbacks_are_checksum_pinned_and_truthfully_classified(self):
-        policy=json.loads((ROOT/'assets/licenses/fallbacks.json').read_text())
+        policy=json.loads((ROOT/'LICENSES/fallbacks.json').read_text())
         for record in policy.values():
             for entry in record['files']:
                 self.assertEqual(hashlib.sha256((ROOT/entry['path']).read_bytes()).hexdigest(),entry['sha256'])

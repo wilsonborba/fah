@@ -7,7 +7,7 @@ not a claim that every listed package is linked into the executable.
 Declared license expressions and published text contents are preserved.
 Reviewed fallback filenames identify their source package/provenance.
 Full texts are bundled under `licenses/<name>-<version>/` in the candidate.
-Reviewed fallbacks for incomplete archives live in `assets/licenses/fallbacks.json`;
+Reviewed fallbacks for incomplete archives live in `LICENSES/fallbacks.json`;
 the trait-ffi supplied standard text is explicitly identified as such.
 
 FAH modifies CrabUSB and dma-api; see `NOTICE` and the maintained patches.
